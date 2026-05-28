@@ -269,6 +269,7 @@ for(var i=0;i<N;i++){
   bk.appendChild(d);
 }
 rC();
+(function(){var s=gP(9);if(s)s.style.overflow='hidden auto'})();
 
 function doFlip(dst,dir){
   if(flip||dst<0||dst>=N)return;
@@ -302,7 +303,7 @@ function doFlip(dst,dir){
     fl.style.transform='rotateY('+r+'deg)';
   });
 
-  fl.addEventListener('transitionend',function fn(){fl.removeEventListener('transitionend',fn);cur=dst;var pe=gP(cur);if(pe){pe.style.display='flex';pe.style.zIndex=10}cl();rC();flip=false});setTimeout(function(){if(flip){cur=dst;var pe=gP(cur);if(pe){pe.style.display='flex';pe.style.zIndex=10}cl();rC();flip=false}},900);
+  fl.addEventListener('transitionend',function fn(){fl.removeEventListener('transitionend',fn);cl();cur=dst;rC();flip=false});setTimeout(function(){if(flip){cl();cur=dst;rC();flip=false}},900);
 }
 
 function next(){doFlip(cur+1,1)}
